@@ -3,7 +3,6 @@
 set -euo pipefail
 
 readonly state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/omarchy/window-span-dp6-dp4"
-readonly span_inset=4
 
 fail() {
   notify-send -u low "󰍹    $1" 2>/dev/null || true
@@ -79,7 +78,7 @@ canvas="$(hyprctl -j monitors | jq -cer '
             or $left.logical[1] != $right.logical[1]
             or $left.x + $left.logical[0] != $right.x) then
           error("DP-6 and DP-4 must be adjacent with matching heights")
-        else { width: ($left.logical[0] + $right.logical[0]), height: $left.logical[1] }
+        else { x: $left.x, y: $left.y, width: ($left.logical[0] + $right.logical[0]), height: $left.logical[1] }
         end
     end
 ')" || fail "DP-6 and DP-4 are not available as a shared canvas"
@@ -98,15 +97,15 @@ jq -n \
   >"$temporary_state"
 mv -- "$temporary_state" "$state_file"
 
+canvas_x="$(jq -er '.x' <<<"$canvas")"
+canvas_y="$(jq -er '.y' <<<"$canvas")"
 canvas_width="$(jq -er '.width' <<<"$canvas")"
 canvas_height="$(jq -er '.height' <<<"$canvas")"
-(( canvas_width > span_inset * 2 && canvas_height > span_inset * 2 )) || fail "Window span canvas is too small"
 
 dispatch 'hl.dsp.window.fullscreen_state({ internal = 0, client = 0, action = "set" })'
 dispatch 'hl.dsp.window.float({ action = "set" })'
-dispatch 'hl.dsp.window.move({ monitor = "DP-6", follow = false })'
-dispatch "hl.dsp.window.move({ x = $span_inset, y = $span_inset, relative = false })"
-dispatch "hl.dsp.window.resize({ x = $((canvas_width - span_inset * 2)), y = $((canvas_height - span_inset * 2)), relative = false })"
+dispatch "hl.dsp.window.move({ x = $canvas_x, y = $canvas_y, relative = false })"
+dispatch "hl.dsp.window.resize({ x = $canvas_width, y = $canvas_height, relative = false })"
 if [[ "$(jq -r '.pinned' <<<"$active_window")" == "false" ]]; then
   dispatch 'hl.dsp.window.pin({ action = "set" })'
 fi

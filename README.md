@@ -2,7 +2,7 @@
 
 An Omarchy bar-widget plugin that toggles the focused window across two adjacent portrait monitors: `DP-6` and `DP-4`.
 
-The plugin anchors the window on `DP-6`, spans the combined logical display area, and leaves a 4px inset so its frame is still visible. Click it again to restore the window's previous workspace, geometry, floating state, pin state, and fullscreen state.
+The plugin spans the complete combined logical DP-6 + DP-4 display area. Click it again to restore the window's previous workspace, geometry, floating state, pin state, and fullscreen state.
 
 ## Install
 
