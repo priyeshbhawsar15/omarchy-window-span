@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "priyesh.window-span-dp6-dp4",
+  "name": "Window Span: DP-6 + DP-4",
+  "version": "1.0.0",
+  "author": "Priyesh Bhawsar",
+  "license": "MIT",
+  "description": "A bar control that toggles the focused window across adjacent DP-6 and DP-4 outputs.",
+  "kinds": ["bar-widget"],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Span DP-6 + DP-4",
+    "description": "Toggle the focused window across DP-6 and DP-4.",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
